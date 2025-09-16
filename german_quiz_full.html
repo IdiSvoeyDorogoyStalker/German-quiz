@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Німецька Вікторина</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f5f5f5; }
+    .quiz-box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); text-align: center; width: 95%; max-width: 500px; }
+    h1 { font-size: 24px; margin-bottom: 20px; }
+    .options button { display: block; width: 100%; margin: 8px 0; padding: 12px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; background: #eee; transition: background 0.3s; }
+    .options button:hover { background: #ddd; }
+    .score { margin-top: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h1 id="word">Слово</h1>
+    <div class="options" id="options"></div>
+    <div class="score" id="score"></div>
+    <button onclick="startQuiz()">Почати заново</button>
+  </div>
+
+  <script>
+    const words = [
+      {german: "Abfall", ukrainian: "відходи"},
+      {german: "Abflug", ukrainian: "виліт"},
+      {german: "Absage", ukrainian: "відмова"},
+      {german: "aktiv", ukrainian: "активний"},
+      {german: "Alkohol", ukrainian: "алкоголь"},
+      {german: "angenehm", ukrainian: "приємний"},
+      {german: "annulliert", ukrainian: "скасований"},
+      {german: "Anzeigetafel", ukrainian: "табло"},
+      {german: "Aufruf", ukrainian: "виклик"},
+      {german: "Ausgang", ukrainian: "вихід"},
+      {german: "Ausstattung", ukrainian: "оснащення"},
+      {german: "Behälter", ukrainian: "ємність"},
+      {german: "betreten", ukrainian: "входити"},
+      {german: "Bewohner/in", ukrainian: "мешканець/мешканка"},
+      {german: "Bordkarte", ukrainian: "посадковий талон"},
+      {german: "Camper/in", ukrainian: "кемпер/кемперка"},
+      {german: "Campingplatz", ukrainian: "кемпінг"},
+      {german: "Check-in-Schalter", ukrainian: "вікно реєстрації"},
+      {german: "Container", ukrainian: "контейнер"},
+      {german: "Dienstreise", ukrainian: "відрядження"},
+      {german: "Doppelbett", ukrainian: "подвійне ліжко"},
+      {german: "Doppelzimmer", ukrainian: "двомісний номер"},
+      {german: "einchecken", ukrainian: "реєструватися на вході"},
+      {german: "Einsteigezeit", ukrainian: "час посадки"},
+      {german: "Einzelzimmer", ukrainian: "одномісний номер"},
+      {german: "erleben", ukrainian: "переживати"},
+      {german: "Flug", ukrainian: "політ"},
+      {german: "Flugbegleiter/in", ukrainian: "бортпровідник/бортпровідниця"},
+      {german: "Fluggast", ukrainian: "пасажир літака"},
+      {german: "Fluggesellschaft", ukrainian: "авіакомпанія"},
+      {german: "führen", ukrainian: "вести"},
+      {german: "füttern", ukrainian: "годувати"},
+      {german: "Gate", ukrainian: "вихід до літака"},
+      {german: "Gepäck", ukrainian: "багаж"},
+      {german: "Gepäckausgabe", ukrainian: "отримання багажу"},
+      {german: "Gepäckband", ukrainian: "конвеєр для видачі багажу"},
+      {german: "gestattet sein", ukrainian: "дозволений"},
+      {german: "abnehmen", ukrainian: "знімати"},
+      {german: "achten", ukrainian: "слідкувати"},
+      {german: "Allergie", ukrainian: "алергія"},
+      {german: "Ampel", ukrainian: "світлофор"},
+      {german: "Ankunftszeit", ukrainian: "час прибуття"},
+      {german: "Ansage", ukrainian: "оголошення"},
+      {german: "Apotheke", ukrainian: "аптека"},
+      {german: "Arzt", ukrainian: "лікар"},
+      {german: "Ärztin", ukrainian: "лікарка"},
+      {german: "Auskunft", ukrainian: "довідковий стіл"},
+      {german: "außerdem", ukrainian: "на додачу"},
+      {german: "außerplanmäßig", ukrainian: "позаплановий"},
+      {german: "Auto", ukrainian: "автомобіль"},
+      {german: "Bahn", ukrainian: "потяг"},
+      {german: "Bahnhof", ukrainian: "залізнична станція"},
+      {german: "Ball", ukrainian: "м'яч"},
+      {german: "Bank", ukrainian: "банк"},
+      {german: "bezahlen", ukrainian: "платити"},
+      {german: "Bibliothek", ukrainian: "бібліотека"},
+      {german: "Bürgerbüro", ukrainian: "центр обслуговування громадян"},
+      {german: "Bus", ukrainian: "автобус"},
+      {german: "Bushaltestelle", ukrainian: "автобусна зупинка"},
+      {german: "Café", ukrainian: "кафе"},
+      {german: "dafür", ukrainian: "для цього"},
+      {german: "dritte", ukrainian: "третій"},
+      {german: "Durchsage", ukrainian: "повідомлення"},
+      {german: "einfach", ukrainian: "простий"},
+      {german: "Einzelfahrkarte", ukrainian: "одноразовий квиток"},
+      {german: "erste", ukrainian: "перша"},
+      {german: "Erwachsene", ukrainian: "дорослий"},
+      {german: "fahren", ukrainian: "їхати"},
+      {german: "Fahrgast", ukrainian: "пасажир"},
+      {german: "Fahrkarte", ukrainian: "проїзний квиток"},
+      {german: "Fahrrad", ukrainian: "велосипед"},
+      {german: "fallen", ukrainian: "падати"},
+      {german: "fast", ukrainian: "майже"},
+      {german: "Flughafen", ukrainian: "аеропорт"},
+      {german: "Fieber", ukrainian: "лихоманка"},
+      {german: "Finger", ukrainian: "палець"},
+      {german: "freundlich", ukrainian: "дружній"},
+      {german: "Abend", ukrainian: "вечір"},
+      {german: "alles", ukrainian: "все"}
+      // Додай решту слів у цьому форматі {german: "...", ukrainian: "..."}
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function startQuiz() {
+      shuffle(words);
+      currentIndex = 0;
+      score = 0;
+      showWord();
+    }
+
+    function showWord() {
+      const wordObj = words[currentIndex];
+      document.getElementById('word').textContent = wordObj.german;
+
+      let options = [wordObj.ukrainian];
+      while (options.length < 4) {
+        const randomWord = words[Math.floor(Math.random() * words.length)].ukrainian;
+        if (!options.includes(randomWord)) options.push(randomWord);
+      }
+      shuffle(options);
+
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        optionsDiv.appendChild(btn);
+      });
+
+      document.getElementById('score').textContent = `Рахунок: ${score}`;
+    }
+
+    function checkAnswer(selected, btn) {
+      const correct = words[currentIndex].ukrainian;
+      if (selected === correct) {
+        btn.style.background = 'lightgreen';
+        score++;
+        currentIndex++;
+        setTimeout(() => {
+          if (currentIndex < words.length) {
+            showWord();
+          } else {
+            document.getElementById('word').textContent = 'Вікторина завершена!';
+            document.getElementById('options').innerHTML = '';
+            document.getElementById('score').textContent = `Фінальний рахунок: ${score}/${words.length}`;
+          }
+        }, 500);
+      } else {
+        btn.style.background = 'lightcoral';
+      }
+    }
+
+    startQuiz();
+  </script>
+</body>
+</html>
